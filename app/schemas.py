@@ -30,7 +30,9 @@ class TranscriptionResult(BaseModel):
     text: str
     language: str
     language_probability: float = Field(ge=0, le=1)
-    duration: float = Field(ge=0, description="زمان پردازش به ثانیه")
+    duration: float = Field(ge=0, description="طول صدا به ثانیه")
+    segments: list[Segment]
+    processing_seconds: float = Field(ge=0, description="زمان پردازش به ثانیه")
 
 class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
